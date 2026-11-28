@@ -89,12 +89,19 @@ nav:
           - 明堂与水口: fengshui/xingshi/mingtang.md
           - 台湾形家诸家: fengshui/xingshi/renwu.md
       - 古籍导读:
-          - 五本怎么读: fengshui/guji/index.md
-          - 雪心赋: fengshui/guji/xuexinfu.md
-          - 入地眼全书: fengshui/guji/rudiyan.md
-          - 地理人子须知: fengshui/guji/renzixuzhi.md
-          - 山洋指迷: fengshui/guji/shanyangzhimi.md
-          - 地理啖蔗录: fengshui/guji/danzhelu.md
+          - 我的分类与读法: fengshui/guji/index.md
+          - 形法:
+              - 雪心赋: fengshui/guji/xuexinfu.md
+              - 入地眼全书: fengshui/guji/rudiyan.md
+              - 地理人子须知: fengshui/guji/renzixuzhi.md
+              - 山洋指迷: fengshui/guji/shanyangzhimi.md
+              - 地理啖蔗录: fengshui/guji/danzhelu.md
+          - 龙法:
+              - 撼龙经·疑龙经: fengshui/guji/hanlongjing.md
+          - 天星理气:
+              - 催官篇: fengshui/guji/cuiguanpian.md
+              - 地理四弹子: fengshui/guji/sitanzi.md
+              - 穿山透地真传: fengshui/guji/chuanshan.md
       - 一宅断: fengshui/yizhaiduan/index.md
       - 三元风水: fengshui/sanyuan/index.md
       - 玄空大卦:
