@@ -54,7 +54,7 @@
 | [山洋指迷](../guji/shanyangzhimi.md) | 周景一 | 山龙、平洋分论 |
 | [地理啖蔗录](../guji/danzhelu.md) | 袁守定 | 峦头条目式，好查 |
 | [撼龙经／疑龙经](../guji/hanlongjing.md)  | 杨筠松 | 龙法根本 |
-| [催官篇 | 赖布衣](../guji/cuiguanpian.md)  | 天星派总纲（星度为主） |
+| [催官篇](../guji/cuiguanpian.md) | 赖布衣  | 天星派总纲（星度为主） |
 | [地理四弹子](../guji/sitanzi.md)  | 清·张九仪注 | 铅弹子最实操，天星断法集成 |
 | [穿山透地真传](../guji/chuanshan.md)  | 张九仪 | 分金、透地实操 |
 
