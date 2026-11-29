@@ -3,6 +3,9 @@ site_description: 子清见山｜天星风水·玄空大卦·四柱八字·奇�
 site_author: 明理斋
 site_url: https://zqjs.ziqing.ccwu.cc
 
+hooks:
+  - hooks/auto_nav.py
+
 copyright: 子清见山 · 观山察形，理气知命
 
 theme:
