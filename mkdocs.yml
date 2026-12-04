@@ -76,6 +76,7 @@ markdown_extensions:
 
 nav:
   - 首页: index.md
+  - 排盘: paipan/index.md
   - 易经:
       - 总览: yijing/index.md
       - 基础概念: yijing/basics.md
