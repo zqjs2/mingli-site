@@ -6,7 +6,7 @@ hide:
 ---
 
 <div class="pp" id="pp">
-<link rel="stylesheet" href="app.css?v=20261204b">
+<link rel="stylesheet" href="app.css?v=20261204c">
 <h1 class="pp-h1">排盘</h1>
 <p class="pp-sub">四柱八字 · 六十四卦 · 时家奇门 · 学习卡</p>
 <div class="pp-tabs" id="pp-tabs">
@@ -60,11 +60,11 @@ hide:
 <div class="pp-sheet-mask" data-close="1"></div>
 <div class="pp-sheet-body" id="pp-sheet-body"></div>
 </div>
-<script defer src="lib/lunar.js?v=20261204b"></script>
-<script defer src="lib/cal.js?v=20261204b"></script>
-<script defer src="lib/bazi.js?v=20261204b"></script>
-<script defer src="lib/qimen.js?v=20261204b"></script>
-<script defer src="lib/gua.js?v=20261204b"></script>
-<script defer src="lib/cards.js?v=20261204b"></script>
-<script defer src="app.js?v=20261204b"></script>
+<script defer src="lib/lunar.js?v=20261204c"></script>
+<script defer src="lib/cal.js?v=20261204c"></script>
+<script defer src="lib/bazi.js?v=20261204c"></script>
+<script defer src="lib/qimen.js?v=20261204c"></script>
+<script defer src="lib/gua.js?v=20261204c"></script>
+<script defer src="lib/cards.js?v=20261204c"></script>
+<script defer src="app.js?v=20261204c"></script>
 

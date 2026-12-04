@@ -341,14 +341,16 @@
       + '<span class="pp-lg"><i class="pp-bd pp-bd-ge">格</i>十干克应</span>'
       + '</div>';
 
-    var geBlock = '';    if (r.geList && r.geList.length) {
-      geBlock = '<div class="pp-card pp-gecard"><div class="pp-t">十干克应</div>'
-        + r.geList.map(function (x) {
-          return '<div class="pp-ge-row"><b>' + esc(x.gongName) + x.gong + '</b>'
-            + '<span>' + esc(x.pair) + '</span><em>' + esc(x.name) + '</em></div>';
-        }).join('')
-        + '<div class="pp-hint">格名为传统称呼，只标结构位置，不作吉凶判断</div></div>';
-    }
+    var geBody = (r.geList && r.geList.length)
+      ? r.geList.map(function (x) {
+        return '<div class="pp-ge-row"><b>' + esc(x.gongName) + x.gong + '</b>'
+          + '<span>' + esc(x.pair) + '</span><em>' + esc(x.name) + '</em></div>';
+      }).join('')
+      : '<div class="pp-ge-none">本局天盘干与地盘干无相叠成格者'
+        + (r.starState === '伏吟' ? '（九星伏吟，天盘干与地盘干逐个相同）' : '') + '</div>';
+
+    var geBlock = '<div class="pp-card pp-gecard"><div class="pp-t">十干克应</div>' + geBody
+      + '<div class="pp-hint">格是天盘干加地盘干的固定组合，此处只标组合位置，不论吉凶</div></div>';
 
     var note = '<div class="pp-note">入墓按天盘干论：乙坤2、丙乾6、丁艮8、戊乾6、己艮8、庚艮8、辛巽4、壬巽4、癸坤2。'
       + '空取旬空，马取时支三合，刑取六仪与宫支相刑。</div>';

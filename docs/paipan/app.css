@@ -620,10 +620,16 @@
   font-size: 13px;
 }
 
-.pp-ge-row:first-of-type { border-top: 0; }
-.pp-ge-row b { flex: 0 0 34px; font-weight: 600; color: var(--pp-mute); font-size: 11.5px; }
+.pp-ge-row:first-of-type { border-top: 0; }.pp-ge-row b { flex: 0 0 34px; font-weight: 600; color: var(--pp-mute); font-size: 11.5px; }
 .pp-ge-row span { color: var(--pp-ink); }
 .pp-ge-row em { margin-left: auto; font-style: normal; color: var(--pp-accent, #8a6a45); }
+
+.pp-ge-none {
+  padding: 4px 0 2px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--pp-mute);
+}
 
 .pp-legend {
   display: flex;
