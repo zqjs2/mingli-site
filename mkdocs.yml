@@ -81,6 +81,7 @@ nav:
       - 总览: yijing/index.md
       - 基础概念: yijing/basics.md
       - 六十四卦: yijing/hexagrams.md
+      - 六十四卦图解: yijing/gua64/index.md
   - 风水:
       - 总览: fengshui/index.md
       - 天星风水:

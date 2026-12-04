@@ -7,3 +7,6 @@ Thumbs.db
 .cf-token
 
 .wrangler/
+64/
+site/
+__pycache__/
