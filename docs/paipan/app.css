@@ -582,6 +582,7 @@
 
 .pp-c-bd {
   display: flex;
+  flex-wrap: wrap;
   gap: 3px;
   justify-content: flex-end;
   padding-top: 3px;
@@ -600,9 +601,29 @@
 }
 
 .pp-bd-kong { background: rgba(122, 115, 100, .16); color: #6e675b; }
+.pp-bd-kongd { background: transparent; box-shadow: inset 0 0 0 1px rgba(122, 115, 100, .45); color: #7d766a; }
 .pp-bd-ma { background: rgba(47, 78, 107, .13); color: #2f4e6b; }
 .pp-bd-xing { background: rgba(180, 72, 60, .13); color: #b4483c; }
+.pp-bd-mu { background: rgba(122, 88, 60, .14); color: #8a6a45; }
 .pp-bd-po { background: rgba(168, 131, 63, .16); color: #a8833f; }
+.pp-bd-zhi { background: rgba(58, 110, 106, .13); color: #3a6e6a; }
+.pp-bd-ge { background: rgba(108, 84, 132, .13); color: #6c5484; }
+
+.pp-gecard { margin-top: 2px; }
+
+.pp-ge-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 0;
+  border-top: 1px solid var(--pp-line);
+  font-size: 13px;
+}
+
+.pp-ge-row:first-of-type { border-top: 0; }
+.pp-ge-row b { flex: 0 0 34px; font-weight: 600; color: var(--pp-mute); font-size: 11.5px; }
+.pp-ge-row span { color: var(--pp-ink); }
+.pp-ge-row em { margin-left: auto; font-style: normal; color: var(--pp-accent, #8a6a45); }
 
 .pp-legend {
   display: flex;
@@ -617,6 +638,13 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
+}
+
+.pp-note {
+  font-size: 10.5px;
+  line-height: 1.7;
+  color: var(--pp-mute);
+  margin: -6px 0 12px;
 }
 
 .pp-empty-cell { opacity: .92; }
@@ -745,9 +773,14 @@
 [data-md-color-scheme="slate"] .wx-shui { color: #7fa5c8; }
 
 [data-md-color-scheme="slate"] .pp-bd-kong { background: rgba(207, 201, 186, .12); color: #b3ac9c; }
+[data-md-color-scheme="slate"] .pp-bd-kongd { background: transparent; box-shadow: inset 0 0 0 1px rgba(207, 201, 186, .4); color: #a8a193; }
 [data-md-color-scheme="slate"] .pp-bd-ma { background: rgba(127, 165, 200, .15); color: #7fa5c8; }
 [data-md-color-scheme="slate"] .pp-bd-xing { background: rgba(221, 128, 116, .15); color: #dd8074; }
+[data-md-color-scheme="slate"] .pp-bd-mu { background: rgba(186, 146, 104, .15); color: #ba9268; }
 [data-md-color-scheme="slate"] .pp-bd-po { background: rgba(203, 164, 95, .16); color: #cba45f; }
+[data-md-color-scheme="slate"] .pp-bd-zhi { background: rgba(110, 170, 164, .15); color: #6eaaa4; }
+[data-md-color-scheme="slate"] .pp-bd-ge { background: rgba(160, 132, 190, .15); color: #a084be; }
+[data-md-color-scheme="slate"] .pp-ge-row em { color: #cba45f; }
 
 /* ---------- 宽屏 ---------- */
 

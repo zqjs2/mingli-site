@@ -321,18 +321,39 @@
       + '<div class="pp-meta-line"><i>值符</i><span>' + esc(r.zhiFuStar) + '</span></div>'
       + '<div class="pp-meta-line"><i>值使</i><span>' + esc(r.zhiShiMen) + '</span></div>'
       + '<div class="pp-meta-line"><i>符头</i><span>' + esc(r.fuTou || '—') + '</span></div>'
-      + '<div class="pp-meta-line"><i>空亡</i><span>' + esc(r.kongText || '—') + '</span></div>'
+      + '<div class="pp-meta-line"><i>四空</i><span>时 ' + esc(r.kongText || '—')
+      + ' · 日 ' + esc(r.kongDay || '—')
+      + ' · 月 ' + esc(r.kongMonth || '—')
+      + ' · 年 ' + esc(r.kongYear || '—') + '</span></div>'
       + '<div class="pp-meta-line"><i>驿马</i><span>' + esc(r.maText || '—') + '</span></div>'
+      + '<div class="pp-meta-line"><i>局象</i><span>九星' + esc(r.starState || '常')
+      + ' · 八门' + esc(r.menState || '常') + '</span></div>'
       + '</div>';
 
     var legend = '<div class="pp-legend">'
       + '<span class="pp-lg"><i class="pp-bd pp-bd-kong">空</i>时旬空亡</span>'
+      + '<span class="pp-lg"><i class="pp-bd pp-bd-kongd">空</i>日旬空亡</span>'
       + '<span class="pp-lg"><i class="pp-bd pp-bd-ma">马</i>驿马（时支）</span>'
       + '<span class="pp-lg"><i class="pp-bd pp-bd-xing">刑</i>六仪击刑</span>'
+      + '<span class="pp-lg"><i class="pp-bd pp-bd-mu">墓</i>天盘干入墓</span>'
       + '<span class="pp-lg"><i class="pp-bd pp-bd-po">迫</i>门迫（门克宫）</span>'
+      + '<span class="pp-lg"><i class="pp-bd pp-bd-zhi">制</i>门制（宫克门）</span>'
+      + '<span class="pp-lg"><i class="pp-bd pp-bd-ge">格</i>十干克应</span>'
       + '</div>';
 
-    return meta + head + pan + legend + '<div class="pp-hint">' + esc(r.disclaimer) + '</div>';
+    var geBlock = '';    if (r.geList && r.geList.length) {
+      geBlock = '<div class="pp-card pp-gecard"><div class="pp-t">十干克应</div>'
+        + r.geList.map(function (x) {
+          return '<div class="pp-ge-row"><b>' + esc(x.gongName) + x.gong + '</b>'
+            + '<span>' + esc(x.pair) + '</span><em>' + esc(x.name) + '</em></div>';
+        }).join('')
+        + '<div class="pp-hint">格名为传统称呼，只标结构位置，不作吉凶判断</div></div>';
+    }
+
+    var note = '<div class="pp-note">入墓按天盘干论：乙坤2、丙乾6、丁艮8、戊乾6、己艮8、庚艮8、辛巽4、壬巽4、癸坤2。'
+      + '空取旬空，马取时支三合，刑取六仪与宫支相刑。</div>';
+
+    return meta + head + pan + legend + note + geBlock + '<div class="pp-hint">' + esc(r.disclaimer) + '</div>';
   }
 
   $('#pp-qimen-go').addEventListener('click', function () {

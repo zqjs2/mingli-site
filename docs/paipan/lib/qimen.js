@@ -82,6 +82,22 @@
   // a 克 b
   const KE = { 木: '土', 土: '水', 水: '火', 火: '金', 金: '木' };
 
+  // 十干墓库（十二长生墓位）：天盘干落此宫为入墓
+  // 乙墓未→坤2、丙墓戌→乾6、丁墓丑→艮8、戊墓戌→乾6、己墓丑→艮8、
+  // 庚墓丑→艮8、辛墓辰→巽4、壬墓辰→巽4、癸墓未→坤2
+  const MU_GONG = { 乙: 2, 丙: 6, 丁: 8, 戊: 6, 己: 8, 庚: 8, 辛: 4, 壬: 4, 癸: 2 };
+
+  // 十干克应（天盘干 + 地盘干），只收四对最通行者
+  const GE = {
+    '戊丙': '青龙返首', '丙戊': '飞鸟跌穴',
+    '乙辛': '青龙逃走', '辛乙': '白虎猖狂',
+    '丁癸': '朱雀投江', '癸丁': '螣蛇夭矫',
+    '庚丙': '太白入荧', '丙庚': '荧入太白'
+  };
+
+  // 对冲宫
+  const OPP = { 1: 9, 9: 1, 2: 8, 8: 2, 3: 7, 7: 3, 4: 6, 6: 4 };
+
   function ringIndex(gong) { return RING.indexOf(gong); }
 
   function shiftRing(gong, steps) {
@@ -129,6 +145,15 @@
     return { gan: '甲', zhi: ZHI[shouZhiIdx], steps, name: '甲' + ZHI[shouZhiIdx] };
   }
 
+  // 任意干支所属旬首（甲X），用于年、月、日三空
+  function xunOfGZ(gz) {
+    if (!gz || gz.length < 2) return '';
+    const gi = GAN.indexOf(gz[0]);
+    const zi = ZHI.indexOf(gz[1]);
+    if (gi < 0 || zi < 0) return '';
+    return '甲' + ZHI[((zi - gi) % 12 + 12) % 12];
+  }
+
   function compute(opts) {
     const { year, month, day, hour, minute = 0 } = opts;
     const solar = Solar.fromYmdHms(year, month, day, hour, minute, 0);
@@ -168,8 +193,13 @@
     }) || '天禽';
 
     // 时干所在地盘宫 → 值符星落宫
+    // 六甲之时甲隐于本旬所遁之仪，故时干宫即旬首宫
     let shiGanGong = 5;
-    Object.keys(diPan).forEach(g => { if (diPan[g] === timeGan) shiGanGong = Number(g); });
+    if (timeGan === '甲') {
+      shiGanGong = xunGong;
+    } else {
+      Object.keys(diPan).forEach(g => { if (diPan[g] === timeGan) shiGanGong = Number(g); });
+    }
     const zhiFuGong = shiGanGong === 5 ? 2 : shiGanGong;
 
     // 天盘九星：以值符星为锚，整体旋转
@@ -210,10 +240,29 @@
       shenAt[gong] = SHEN_RING[((isYang ? offset : -offset) % 8 + 8) % 8];
     }
 
-    // 旬空、驿马
+    // 四柱干支
+    const yearGZ = lunar.getYearInGanZhi();
+    const monthGZ = lunar.getMonthInGanZhi();
+    const dayGZ = lunar.getDayInGanZhi();
+    const timeGZ = timeGan + timeZhi;
+
+    // 旬空（时空为主标记，日空为次标记）、驿马
     const kongZhi = XUN_KONG[xs.name] || [];
+    const kongText = kongZhi.join('');
+    const kongOf = gz => (XUN_KONG[xunOfGZ(gz)] || []).join('');
+    const kongDay = kongOf(dayGZ);
+    const kongMonth = kongOf(monthGZ);
+    const kongYear = kongOf(yearGZ);
+    const mkongZhi = (kongDay || '').split('');
+
     const maZhi = YI_MA[timeZhi] || '';
     const maGong = ZHI_GONG[maZhi] || 0;
+
+    // 伏吟 / 反吟（星以值符星本位与落宫论，门以值使门本位与落宫论）
+    const starHome = STAR_HOME[zhiFuStar] === 5 ? 2 : STAR_HOME[zhiFuStar];
+    const starState = zhiFuGong === starHome ? '伏吟' : (OPP[starHome] === zhiFuGong ? '反吟' : '');
+    const menHome = MEN_HOME[zhiShiMen] || 0;
+    const menState = shiGong === menHome ? '伏吟' : (OPP[menHome] === shiGong ? '反吟' : '');
 
     // 组装九宫
     const cells = [];
@@ -223,15 +272,23 @@
       const men = g === 5 ? '' : menAt[g];
 
       const kong = kongZhi.some(z => gz.indexOf(z) >= 0);
+      const kongd = !kong && mkongZhi.some(z => z && gz.indexOf(z) >= 0);
       const ma = !!maZhi && gz.indexOf(maZhi) >= 0;
       const xing = !!ganTian && JI_XING[ganTian] === g;
+      const mu = !!ganTian && MU_GONG[ganTian] === g;
       const po = !!men && KE[MEN_WX[men]] === GONG_WX[g];
+      const zhi = !!men && KE[GONG_WX[g]] === MEN_WX[men];
+      const geName = (ganTian && GE[ganTian + diPan[g]]) || '';
 
       const marks = [];
       if (kong) marks.push({ k: 'kong', t: '空' });
+      if (kongd) marks.push({ k: 'kongd', t: '空' });
       if (ma) marks.push({ k: 'ma', t: '马' });
       if (xing) marks.push({ k: 'xing', t: '刑' });
+      if (mu) marks.push({ k: 'mu', t: '墓' });
       if (po) marks.push({ k: 'po', t: '迫' });
+      if (zhi) marks.push({ k: 'zhi', t: '制' });
+      if (geName) marks.push({ k: 'ge', t: '格' });
 
       cells.push({
         gong: g,
@@ -242,22 +299,33 @@
         men,
         shen: g === 5 ? '' : shenAt[g],
         kong,
+        kongd,
         ma,
         xing,
+        mu,
         po,
+        zhi,
+        geName,
         marks
       });
     }
+
+    const geList = cells.filter(c => c.geName).map(c => ({
+      gong: c.gong,
+      gongName: c.gongName,
+      pair: '天' + c.tian + '·地' + c.di,
+      name: c.geName
+    }));
 
     const li = window.ML.cal.lunarInfo(solar);
 
     return {
       solarText: solar.toYmdHms(),
       lunarText: li.text,
-      yearGZ: lunar.getYearInGanZhi(),
-      monthGZ: lunar.getMonthInGanZhi(),
-      dayGZ: lunar.getDayInGanZhi(),
-      timeGZ: timeGan + timeZhi,
+      yearGZ,
+      monthGZ,
+      dayGZ,
+      timeGZ,
       jieQi: jqName,
       yuan: ['上元', '中元', '下元'][yuan],
       fuTou: ft ? (ft.gan + ft.zhi) : '',
@@ -267,10 +335,16 @@
       zhiFuStar,
       zhiShiMen,
       kongZhi,
-      kongText: kongZhi.join(''),
+      kongText,
+      kongDay,
+      kongMonth,
+      kongYear,
       maZhi,
       maGong,
       maText: maZhi ? (maZhi + '（' + GONG_NAME[maGong] + maGong + '宫）') : '',
+      starState,
+      menState,
+      geList,
       cells,
       disclaimer: '本页面按传统时家奇门规则拆补起局，仅展示局象供学习核对，不含任何吉凶、宜忌或预测内容。'
     };
