@@ -145,8 +145,26 @@ nav:
       - 第十二章 奇门八门（五）: qimen/qimen012-5.md
       - 第十二章 奇门八门（六）: qimen/qimen012-6.md
       - 第十二章 奇门八门（七）: qimen/qimen012-7.md
-  - 面相学:
-      - 总览: mianxiang/index.md
+  - 中医基础:
+      - 总览: zhongyi/index.md
+      - 理论基础:
+          - 阴阳: zhongyi/jichu/yinyang.md
+          - 五行与藏象: zhongyi/jichu/wuxing-cangxiang.md
+      - 五运六气:
+          - 干支定运定气: zhongyi/wuyun/ganzhi.md
+          - 司天在泉与客主加临: zhongyi/wuyun/sitian.md
+      - 针灸:
+          - 十二经脉: zhongyi/zhenjiu/jingluo.md
+          - 特定穴与针刺补泻: zhongyi/zhenjiu/tedingxue.md
+      - 中药:
+          - 四气五味: zhongyi/zhongyao/xingwei.md
+          - 七情配伍与十八反: zhongyi/zhongyao/peiwo.md
+      - 方剂:
+          - 君臣佐使: zhongyi/fangji/junchenzuoshi.md
+          - 桂枝汤: zhongyi/fangji/guizhitang.md
+      - 人物:
+          - 张仲景: zhongyi/renwu/zhangzhongjing.md
+          - 金元四大家: zhongyi/renwu/jinyuansidaijia.md
   - 见山录:
       - 总览: cases/index.md
       - 2007 坤造: cases/2007kunzao.md
@@ -154,3 +172,5 @@ nav:
   - 博客: blog/index.md
   - 标签: tags.md
   - 关于本站: about/index.md
+  - 归档:
+      - 面相学（旧栏目）: mianxiang/index.md
