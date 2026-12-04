@@ -47,6 +47,41 @@
   const GAN = '甲乙丙丁戊己庚辛壬癸';
   const ZHI = '子丑寅卯辰巳午未申酉戌亥';
 
+  // ---- 盘面标记（格局，不含吉凶断语）----
+
+  // 六甲旬空亡
+  const XUN_KONG = {
+    '甲子': ['戌', '亥'], '甲戌': ['申', '酉'], '甲申': ['午', '未'],
+    '甲午': ['辰', '巳'], '甲辰': ['寅', '卯'], '甲寅': ['子', '丑']
+  };
+
+  // 各宫所辖地支
+  const GONG_ZHI = {
+    1: ['子'], 2: ['未', '申'], 3: ['卯'], 4: ['辰', '巳'], 5: [],
+    6: ['戌', '亥'], 7: ['酉'], 8: ['丑', '寅'], 9: ['午']
+  };
+
+  // 地支所在宫
+  const ZHI_GONG = { 子: 1, 丑: 8, 寅: 8, 卯: 3, 辰: 4, 巳: 4, 午: 9, 未: 2, 申: 2, 酉: 7, 戌: 6, 亥: 6 };
+
+  // 驿马：三合局的冲位（以时支取）
+  const YI_MA = {
+    申: '寅', 子: '寅', 辰: '寅',
+    寅: '申', 午: '申', 戌: '申',
+    巳: '亥', 酉: '亥', 丑: '亥',
+    亥: '巳', 卯: '巳', 未: '巳'
+  };
+
+  // 六仪击刑：天盘仪落宫与宫支相刑（子刑卯、戌刑未、申刑寅、酉刑午、辰辰自刑、寅刑巳）
+  const JI_XING = { 戊: 3, 己: 2, 庚: 8, 辛: 9, 壬: 4, 癸: 4 };
+
+  // 八门五行、九宫五行
+  const MEN_WX = { 休门: '水', 生门: '土', 伤门: '木', 杜门: '木', 景门: '火', 死门: '土', 惊门: '金', 开门: '金' };
+  const GONG_WX = { 1: '水', 2: '土', 3: '木', 4: '木', 5: '土', 6: '金', 7: '金', 8: '土', 9: '火' };
+
+  // a 克 b
+  const KE = { 木: '土', 土: '水', 水: '火', 火: '金', 金: '木' };
+
   function ringIndex(gong) { return RING.indexOf(gong); }
 
   function shiftRing(gong, steps) {
@@ -175,17 +210,42 @@
       shenAt[gong] = SHEN_RING[((isYang ? offset : -offset) % 8 + 8) % 8];
     }
 
+    // 旬空、驿马
+    const kongZhi = XUN_KONG[xs.name] || [];
+    const maZhi = YI_MA[timeZhi] || '';
+    const maGong = ZHI_GONG[maZhi] || 0;
+
     // 组装九宫
     const cells = [];
     for (let g = 1; g <= 9; g++) {
+      const gz = GONG_ZHI[g] || [];
+      const ganTian = g === 5 ? '' : tianPan[g];
+      const men = g === 5 ? '' : menAt[g];
+
+      const kong = kongZhi.some(z => gz.indexOf(z) >= 0);
+      const ma = !!maZhi && gz.indexOf(maZhi) >= 0;
+      const xing = !!ganTian && JI_XING[ganTian] === g;
+      const po = !!men && KE[MEN_WX[men]] === GONG_WX[g];
+
+      const marks = [];
+      if (kong) marks.push({ k: 'kong', t: '空' });
+      if (ma) marks.push({ k: 'ma', t: '马' });
+      if (xing) marks.push({ k: 'xing', t: '刑' });
+      if (po) marks.push({ k: 'po', t: '迫' });
+
       cells.push({
         gong: g,
         gongName: GONG_NAME[g],
         di: diPan[g],
-        tian: g === 5 ? '' : tianPan[g],
+        tian: ganTian,
         star: g === 5 ? '天禽' : starAt[g],
-        men: g === 5 ? '' : menAt[g],
-        shen: g === 5 ? '' : shenAt[g]
+        men,
+        shen: g === 5 ? '' : shenAt[g],
+        kong,
+        ma,
+        xing,
+        po,
+        marks
       });
     }
 
@@ -206,6 +266,11 @@
       xunShou: xs.name,
       zhiFuStar,
       zhiShiMen,
+      kongZhi,
+      kongText: kongZhi.join(''),
+      maZhi,
+      maGong,
+      maText: maZhi ? (maZhi + '（' + GONG_NAME[maGong] + maGong + '宫）') : '',
       cells,
       disclaimer: '本页面按传统时家奇门规则拆补起局，仅展示局象供学习核对，不含任何吉凶、宜忌或预测内容。'
     };

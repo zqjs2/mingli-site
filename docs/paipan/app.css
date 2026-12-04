@@ -580,6 +580,45 @@
 .pp-c-di { color: var(--pp-mute); }
 .pp-c-men { color: var(--pp-ink); }
 
+.pp-c-bd {
+  display: flex;
+  gap: 3px;
+  justify-content: flex-end;
+  padding-top: 3px;
+}
+
+.pp-bd {
+  font-style: normal;
+  font-size: 9px;
+  line-height: 1.65;
+  padding: 0 3px;
+  border-radius: 3px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  background: var(--pp-soft);
+  color: var(--pp-mute);
+}
+
+.pp-bd-kong { background: rgba(122, 115, 100, .16); color: #6e675b; }
+.pp-bd-ma { background: rgba(47, 78, 107, .13); color: #2f4e6b; }
+.pp-bd-xing { background: rgba(180, 72, 60, .13); color: #b4483c; }
+.pp-bd-po { background: rgba(168, 131, 63, .16); color: #a8833f; }
+
+.pp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: -2px 0 12px;
+  font-size: 10.5px;
+  color: var(--pp-mute);
+}
+
+.pp-legend .pp-lg {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
 .pp-empty-cell { opacity: .92; }
 
 /* ---------- 学习卡 ---------- */
@@ -704,6 +743,11 @@
 [data-md-color-scheme="slate"] .wx-tu { color: #cba45f; }
 [data-md-color-scheme="slate"] .wx-jin { color: #bfae86; }
 [data-md-color-scheme="slate"] .wx-shui { color: #7fa5c8; }
+
+[data-md-color-scheme="slate"] .pp-bd-kong { background: rgba(207, 201, 186, .12); color: #b3ac9c; }
+[data-md-color-scheme="slate"] .pp-bd-ma { background: rgba(127, 165, 200, .15); color: #7fa5c8; }
+[data-md-color-scheme="slate"] .pp-bd-xing { background: rgba(221, 128, 116, .15); color: #dd8074; }
+[data-md-color-scheme="slate"] .pp-bd-po { background: rgba(203, 164, 95, .16); color: #cba45f; }
 
 /* ---------- 宽屏 ---------- */
 

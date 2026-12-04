@@ -300,6 +300,11 @@
           + mid
           + '<div class="pp-c-bot"><span class="pp-c-men">' + esc(c.men) + '</span>'
           + '<span class="pp-c-di">地' + esc(c.di) + '</span></div>'
+          + (c.marks && c.marks.length
+            ? '<div class="pp-c-bd">' + c.marks.map(function (m) {
+              return '<span class="pp-bd pp-bd-' + m.k + '">' + m.t + '</span>';
+            }).join('') + '</div>'
+            : '')
           + '</div>';
       }).join('');
     }).join('') + '</div>';
@@ -316,9 +321,18 @@
       + '<div class="pp-meta-line"><i>值符</i><span>' + esc(r.zhiFuStar) + '</span></div>'
       + '<div class="pp-meta-line"><i>值使</i><span>' + esc(r.zhiShiMen) + '</span></div>'
       + '<div class="pp-meta-line"><i>符头</i><span>' + esc(r.fuTou || '—') + '</span></div>'
+      + '<div class="pp-meta-line"><i>空亡</i><span>' + esc(r.kongText || '—') + '</span></div>'
+      + '<div class="pp-meta-line"><i>驿马</i><span>' + esc(r.maText || '—') + '</span></div>'
       + '</div>';
 
-    return meta + head + pan + '<div class="pp-hint">' + esc(r.disclaimer) + '</div>';
+    var legend = '<div class="pp-legend">'
+      + '<span class="pp-lg"><i class="pp-bd pp-bd-kong">空</i>时旬空亡</span>'
+      + '<span class="pp-lg"><i class="pp-bd pp-bd-ma">马</i>驿马（时支）</span>'
+      + '<span class="pp-lg"><i class="pp-bd pp-bd-xing">刑</i>六仪击刑</span>'
+      + '<span class="pp-lg"><i class="pp-bd pp-bd-po">迫</i>门迫（门克宫）</span>'
+      + '</div>';
+
+    return meta + head + pan + legend + '<div class="pp-hint">' + esc(r.disclaimer) + '</div>';
   }
 
   $('#pp-qimen-go').addEventListener('click', function () {
