@@ -145,6 +145,8 @@ nav:
       - 第十二章 奇门八门（五）: qimen/qimen012-5.md
       - 第十二章 奇门八门（六）: qimen/qimen012-6.md
       - 第十二章 奇门八门（七）: qimen/qimen012-7.md
+      - 第十三章 八神体系（一）: qimen/qimen013-1.md
+      - 第十三章 八神体系（二）: qimen/qimen013-2.md
   - 中医基础:
       - 总览: zhongyi/index.md
       - 理论基础:
@@ -172,5 +174,3 @@ nav:
   - 博客: blog/index.md
   - 标签: tags.md
   - 关于本站: about/index.md
-  - 归档:
-      - 面相学（旧栏目）: mianxiang/index.md
