@@ -4,9 +4,9 @@
 
 下面两张图是我按先天次序画的，爻符一格一格排，不是临摹别人的图。点开可看大图。
 
-<a href="../../assets/yijing/gua64/fangyuan-yuan.jpg" target="_blank"><img src="../../assets/yijing/gua64/fangyuan-yuan.jpg" width="100%" loading="lazy"></a>
+<a href="../../../assets/yijing/gua64/fangyuan-yuan.jpg" target="_blank"><img src="../../../assets/yijing/gua64/fangyuan-yuan.jpg" width="100%" loading="lazy"></a>
 
-<a href="../../assets/yijing/gua64/fangyuan-fang.jpg" target="_blank"><img src="../../assets/yijing/gua64/fangyuan-fang.jpg" width="100%" loading="lazy"></a>
+<a href="../../../assets/yijing/gua64/fangyuan-fang.jpg" target="_blank"><img src="../../../assets/yijing/gua64/fangyuan-fang.jpg" width="100%" loading="lazy"></a>
 
 ## 先说这六十四卦是怎么排出来的
 
